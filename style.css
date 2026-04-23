@@ -1,0 +1,93 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f3e9;
+    color: #2f3e34;
+    margin: 0;
+    text-align: center;
+  }
+  
+  .screen {
+    display: none;
+    padding: 40px;
+  }
+  
+  .active {
+    display: block;
+  }
+  
+  h1 {
+    color: #5c7a6b;
+  }
+  
+  button {
+    background: #dbeadf;
+    border: none;
+    padding: 10px 16px;
+    margin: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: #c7dfcf;
+  }
+  
+  .stats {
+    margin: 20px;
+    font-weight: bold;
+  }
+  
+  .food {
+    display: inline-block;
+    width: 200px;
+    margin: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fffdf7;
+    border: 1px solid #ddd;
+    position: relative;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .food:hover {
+    transform: translateY(-3px);
+  }
+  
+  .selected {
+    outline: 3px solid #5c7a6b;
+    background: #e8f3ec;
+  }
+  
+  .vegan {
+    border-left: 6px solid #7dbf8e;
+  }
+  
+  .regular {
+    border-left: 6px solid #d8a48f;
+  }
+  
+  .neutral {
+    border-left: 6px solid #ccc;
+  }
+  
+  .dim {
+    opacity: 0.5;
+  }
+  
+  .tooltip {
+    display: none;
+    position: absolute;
+    bottom: 110%;
+    left: 10px;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 8px;
+    font-size: 12px;
+    width: 170px;
+    border-radius: 6px;
+  }
+  
+  .food:hover .tooltip {
+    display: block;
+  }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Choice Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="screen active" id="intro">
+  <h1>You have $50 for today.</h1>
+  <p>You need to meet your daily protein goal.</p>
+  <button onclick="goTo('goal')">Start</button>
+</div>
+
+<div class="screen" id="goal">
+  <h1>Set Your Protein Goal</h1>
+  <input type="number" id="goalInput" placeholder="e.g. 80g">
+  <button onclick="setGoal()">Continue</button>
+</div>
+
+<div class="screen" id="awareness">
+  <h1>Have you had plant-based meat before?</h1>
+  <button onclick="setAwareness(false)">No</button>
+  <button onclick="setAwareness(true)">Yes</button>
+</div>
+
+<div class="screen" id="meals">
+  <h1>Select Your Meals</h1>
+
+  <div class="stats">
+    Budget: $<span id="budget">50</span> |
+    Protein: <span id="protein">0</span>g
+  </div>
+
+  <div id="mealContainer"></div>
+
+  <button onclick="finish()">Finish Day</button>
+</div>
+
+<div class="screen" id="result">
+  <h1>Results</h1>
+  <p id="summary"></p>
+  <p id="reflection"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
