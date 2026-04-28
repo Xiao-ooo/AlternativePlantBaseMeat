@@ -2,49 +2,248 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Food Choice Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plate &amp; Planet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
+<!-- ── Persistent Three.js canvas ─────────────────── -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ══════════════════════════════════════════════════
+     INTRO
+══════════════════════════════════════════════════ -->
 <div class="screen active" id="intro">
-  <h1>You have $50 for today.</h1>
-  <p>You need to meet your daily protein goal.</p>
-  <button onclick="goTo('goal')">Start</button>
-</div>
+  <div class="intro-layout">
 
-<div class="screen" id="goal">
-  <h1>Set Your Protein Goal</h1>
-  <input type="number" id="goalInput" placeholder="e.g. 80g">
-  <button onclick="setGoal()">Continue</button>
-</div>
+    <nav class="intro-nav">
+      <span class="intro-brand"><span class="brand-text">P&amp;P</span></span>
+      <span class="intro-label">食 · 气候 · 文化</span>
+    </nav>
 
-<div class="screen" id="awareness">
-  <h1>Have you had plant-based meat before?</h1>
-  <button onclick="setAwareness(false)">No</button>
-  <button onclick="setAwareness(true)">Yes</button>
-</div>
+    <div class="intro-hero">
+      <div class="intro-heading">
+        <div class="display-line">Plate</div>
+        <div class="display-line indent"><span class="amp-glow">&amp;</span> Planet</div>
+        <div class="display-zh">盘 与 星 球</div>
+      </div>
+      <div class="intro-body">
+        <div class="intro-rule"></div>
+        <p class="intro-tagline">
+          Build your daily meal plan. Discover how price,<br>
+          awareness, and culture shape every food choice.
+        </p>
+        <button class="intro-cta" onclick="goTo('setup')">
+          Start Meal Planning
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="intro-vs-row">
+          <span class="ivr-plant">🌱 Plant-Based</span>
+          <span class="ivr-sep">—</span>
+          <span class="ivr-meat">🥩 Traditional Pork</span>
+        </div>
+      </div>
+    </div>
 
-<div class="screen" id="meals">
-  <h1>Select Your Meals</h1>
+    <footer class="intro-footer">
+      <div class="ifoot-stat">
+        <span class="ifs-num">26%</span>
+        <span class="ifs-label">of global CO₂ from food systems</span>
+      </div>
+      <span class="ifoot-dot"></span>
+      <div class="ifoot-stat">
+        <span class="ifs-num">75%</span>
+        <span class="ifs-label">lower footprint, plant-based diet</span>
+      </div>
+      <span class="ifoot-dot"></span>
+      <div class="ifoot-stat">
+        <span class="ifs-num">3–8×</span>
+        <span class="ifs-label">more CO₂ per gram: beef vs. legumes</span>
+      </div>
+    </footer>
 
-  <div class="stats">
-    Budget: $<span id="budget">50</span> |
-    Protein: <span id="protein">0</span>g
   </div>
-
-  <div id="mealContainer"></div>
-
-  <button onclick="finish()">Finish Day</button>
 </div>
 
+<!-- ══════════════════════════════════════════════════
+     SETUP
+══════════════════════════════════════════════════ -->
+<div class="screen" id="setup">
+  <div class="cyber-form">
+
+    <div class="cf-top">
+      <div class="cf-progress-bar"><div class="cf-progress-fill"></div></div>
+      <span class="cf-step">◆ 01 / CONFIGURE</span>
+    </div>
+
+    <div class="cf-form-header">
+      <h2 class="cf-heading">Set Targets</h2>
+      <div class="cf-heading-zh">设置目标</div>
+    </div>
+
+    <div class="cf-field">
+      <div class="cf-label">DAILY BUDGET <span class="cf-label-zh">每日预算</span></div>
+      <div class="budget-cards">
+        <button class="budget-card" onclick="selectBudget(this, 30)">
+          <span class="bc-emoji">🥢</span>
+          <span class="bc-amount">$30</span>
+          <span class="bc-tag">经济</span>
+        </button>
+        <button class="budget-card active" onclick="selectBudget(this, 50)">
+          <span class="bc-emoji">🍜</span>
+          <span class="bc-amount">$50</span>
+          <span class="bc-tag">标准</span>
+        </button>
+        <button class="budget-card" onclick="selectBudget(this, 70)">
+          <span class="bc-emoji">🫕</span>
+          <span class="bc-amount">$70</span>
+          <span class="bc-tag">充裕</span>
+        </button>
+        <button class="budget-card" onclick="selectBudget(this, 100)">
+          <span class="bc-emoji">🍱</span>
+          <span class="bc-amount">$100</span>
+          <span class="bc-tag">丰盛</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cf-field">
+      <div class="cf-label">PROTEIN GOAL <span class="cf-label-zh">蛋白质目标</span></div>
+      <div class="activity-levels">
+        <button class="al-card" onclick="setActivity(this, 50)">
+          <span class="al-icon">🧘</span>
+          <span class="al-label">Sedentary</span>
+          <span class="al-g">50g</span>
+          <span class="al-zh">静坐</span>
+        </button>
+        <button class="al-card active" onclick="setActivity(this, 80)">
+          <span class="al-icon">🚶</span>
+          <span class="al-label">Moderate</span>
+          <span class="al-g">80g</span>
+          <span class="al-zh">适度</span>
+        </button>
+        <button class="al-card" onclick="setActivity(this, 120)">
+          <span class="al-icon">🏃</span>
+          <span class="al-label">Active</span>
+          <span class="al-g">120g</span>
+          <span class="al-zh">活跃</span>
+        </button>
+        <button class="al-card" onclick="setActivity(this, 160)">
+          <span class="al-icon">🏋️</span>
+          <span class="al-label">Athletic</span>
+          <span class="al-g">160g</span>
+          <span class="al-zh">运动</span>
+        </button>
+      </div>
+      <div class="cf-custom-row">
+        <span class="cf-custom-label">Custom:</span>
+        <div class="cf-input-row">
+          <input type="number" id="goalInput" placeholder="80" value="80" min="20" max="250">
+          <span class="cf-unit">g / day</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cf-field last">
+      <div class="cf-label">PLANT-BASED AWARENESS <span class="cf-label-zh">植物性认知</span></div>
+      <div class="cf-sublabel">Have you seen Impossible Pork or plant-based lap cheong at stores near you?</div>
+      <div class="cf-opts">
+        <button class="cf-opt active" id="aw-yes" onclick="setAwareness('yes')">
+          <span class="opt-pip"></span>Yes — I've tried them
+        </button>
+        <button class="cf-opt" id="aw-seen" onclick="setAwareness('seen')">
+          <span class="opt-pip"></span>Seen them, never tried
+        </button>
+        <button class="cf-opt" id="aw-no" onclick="setAwareness('no')">
+          <span class="opt-pip"></span>Never seen them near me
+        </button>
+      </div>
+    </div>
+
+    <button class="cyber-cta" onclick="beginMealPrep()">
+      <span>开始选餐 · START PLANNING</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     MEALS
+══════════════════════════════════════════════════ -->
+<div class="screen" id="meals">
+  <header class="m-header">
+    <div class="m-top-row">
+      <button class="m-back" onclick="goTo('setup')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        BACK
+      </button>
+      <span class="m-title">MEAL PLANNER</span>
+      <button class="m-done" onclick="finish()">
+        ANALYZE →
+      </button>
+    </div>
+
+    <div class="trackers">
+      <div class="tracker">
+        <div class="tr-top">
+          <span class="tr-name">BUDGET</span>
+          <span class="tr-val" id="budget-val">$<span id="budget">50</span></span>
+        </div>
+        <div class="tr-bar"><div class="tr-fill tf-green" id="budgetBar" style="width:100%"></div></div>
+      </div>
+      <div class="tracker">
+        <div class="tr-top">
+          <span class="tr-name">PROTEIN</span>
+          <span class="tr-val"><span id="protein">0</span>g / <span id="goalDisplay">80</span>g</span>
+        </div>
+        <div class="tr-bar"><div class="tr-fill tf-blue" id="proteinBar" style="width:0%"></div></div>
+      </div>
+      <div class="tracker">
+        <div class="tr-top">
+          <span class="tr-name">CO₂ IMPACT</span>
+          <span class="tr-val"><span id="co2">0.0</span> kg</span>
+        </div>
+        <div class="tr-bar"><div class="tr-fill tf-amber" id="co2Bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="tabs-row">
+      <div class="tabs" id="tabs">
+        <button class="tab active" onclick="switchTab('Breakfast',this)">🌅 BREAKFAST</button>
+        <button class="tab" onclick="switchTab('Lunch',this)">☀️ LUNCH</button>
+        <button class="tab" onclick="switchTab('Dinner',this)">🌙 DINNER</button>
+      </div>
+      <div class="m-legend">
+        <span class="ml-item neon">▌Plant-Based</span>
+        <span class="ml-item amber">▌Meat</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="tabContent" class="m-body"></main>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     RESULTS
+══════════════════════════════════════════════════ -->
 <div class="screen" id="result">
-  <h1>Results</h1>
-  <p id="summary"></p>
-  <p id="reflection"></p>
+  <div class="result-wrap">
+    <div id="r-header"></div>
+    <div id="r-stats"></div>
+    <div id="r-co2"></div>
+    <div id="r-meals"></div>
+    <div id="r-reflect"></div>
+    <button class="cyber-cta full" onclick="restart()" style="margin-top:8px;">
+      <span>RESTART SIMULATION</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
