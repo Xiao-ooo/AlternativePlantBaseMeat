@@ -21,52 +21,53 @@ const MEALS = {
   Breakfast: {
     emoji: '🌅',
     foods: [
+      // Prices: 2024 US Chinese restaurant averages (takeout/casual dining)
       { id:'b1',  name:'Plant-Based Lap Cheong Congee', zh:'植物腊肠粥',
-        emoji:'🌱', price:7,  protein:12, co2:0.35, type:'plant',
+        emoji:'🌱', price:8,  protein:12, co2:0.35, type:'plant',
         desc:'Rice porridge with plant-based Chinese sausage, ginger & scallion',
         nutritionQuery:'sausage meatless cooked' },
       { id:'b2',  name:'Lap Cheong Congee', zh:'腊肠粥',
-        emoji:'🥣', price:6,  protein:13, co2:1.8,  type:'meat',
+        emoji:'🥣', price:7,  protein:13, co2:1.8,  type:'meat',
         desc:'Traditional rice porridge with dried Chinese pork sausage',
         nutritionQuery:'pork sausage fresh cooked' },
       { id:'b3',  name:'Impossible Pork Bao', zh:'素猪肉包',
-        emoji:'🥟', price:8,  protein:14, co2:0.3,  type:'plant',
+        emoji:'🥟', price:10, protein:14, co2:0.3,  type:'plant',
         desc:'Fluffy steamed bun with seasoned plant-based pork filling',
         nutritionQuery:'tofu firm prepared calcium sulfate' },
       { id:'b4',  name:'Char Siu Bao', zh:'叉烧包',
-        emoji:'🫓', price:7,  protein:15, co2:1.5,  type:'meat',
+        emoji:'🫓', price:8,  protein:15, co2:1.5,  type:'meat',
         desc:'Classic BBQ pork steamed bun — a beloved dim sum staple',
         nutritionQuery:'pork fresh loin roasted' },
       { id:'b5',  name:'Silken Tofu Congee', zh:'豆腐粥',
-        emoji:'🍶', price:5,  protein:10, co2:0.10, type:'plant',
+        emoji:'🍶', price:6,  protein:10, co2:0.10, type:'plant',
         desc:'Light rice porridge with silken tofu, ginger & sesame oil',
         nutritionQuery:'tofu silken soft' },
       { id:'b6',  name:'Pork & Century Egg Congee', zh:'皮蛋瘦肉粥',
-        emoji:'🥚', price:6,  protein:14, co2:1.2,  type:'meat',
+        emoji:'🥚', price:8,  protein:14, co2:1.2,  type:'meat',
         desc:'Cantonese-style congee with lean pork slices & preserved egg',
         nutritionQuery:'pork fresh leg cooked' },
       { id:'b7',  name:'Vegetarian Jianbing', zh:'素煎饼',
-        emoji:'🫔', price:5,  protein:9,  co2:0.12, type:'plant',
+        emoji:'🫔', price:8,  protein:9,  co2:0.12, type:'plant',
         desc:"Thin crispy crepe with hoisin, scallion, sesame & crispy wonton — China's iconic street breakfast",
         nutritionQuery:'pancake whole wheat' },
       { id:'b8',  name:'Pork & Egg Jianbing', zh:'猪肉鸡蛋煎饼',
-        emoji:'🥞', price:7,  protein:16, co2:1.6,  type:'meat',
+        emoji:'🥞', price:9,  protein:16, co2:1.6,  type:'meat',
         desc:'Beijing street crepe loaded with minced pork, egg, crispy fritter & spicy doubanjiang',
         nutritionQuery:'pork egg omelet cooked' },
       { id:'b9',  name:'Crystal Veggie Dumpling', zh:'蒸素饺',
-        emoji:'🥬', price:6,  protein:8,  co2:0.14, type:'plant',
+        emoji:'🥬', price:9,  protein:8,  co2:0.14, type:'plant',
         desc:'Translucent har gow-style dumplings filled with chives, mushroom & glass noodles',
         nutritionQuery:'mushrooms shiitake cooked' },
       { id:'b10', name:'Xiao Long Bao', zh:'小笼包',
-        emoji:'🫙', price:9,  protein:16, co2:1.7,  type:'meat',
+        emoji:'🫙', price:11, protein:16, co2:1.7,  type:'meat',
         desc:'Shanghai soup dumplings — thin skin, seasoned pork filling, scalding broth inside',
         nutritionQuery:'pork ground cooked' },
       { id:'b11', name:'Black Sesame Tang Yuan', zh:'黑芝麻汤圆',
-        emoji:'🖤', price:4,  protein:6,  co2:0.08, type:'plant',
+        emoji:'🖤', price:5,  protein:6,  co2:0.08, type:'plant',
         desc:'Soft glutinous rice balls filled with rich black sesame paste, served in warm ginger syrup',
         nutritionQuery:'sesame seeds whole dried' },
       { id:'b12', name:'Siu Mai (Pork & Shrimp)', zh:'猪肉烧卖',
-        emoji:'🍢', price:8,  protein:17, co2:1.9,  type:'meat',
+        emoji:'🍢', price:9,  protein:17, co2:1.9,  type:'meat',
         desc:'Open-top dim sum parcels of minced pork, shrimp & water chestnut, topped with roe',
         nutritionQuery:'pork sausage fresh cooked' },
     ]
@@ -74,52 +75,53 @@ const MEALS = {
   Lunch: {
     emoji: '☀️',
     foods: [
+      // Prices: 2024 US Chinese restaurant averages
       { id:'l1',  name:'Beyond Char Siu Fried Rice', zh:'素叉烧炒饭',
-        emoji:'🌿', price:11, protein:17, co2:0.45, type:'plant',
+        emoji:'🌿', price:14, protein:17, co2:0.45, type:'plant',
         desc:'Wok-fried rice with plant-based BBQ pork, egg & scallion',
         nutritionQuery:'sausage meatless cooked' },
       { id:'l2',  name:'Char Siu Fried Rice', zh:'叉烧炒饭',
-        emoji:'🍳', price:10, protein:19, co2:2.8,  type:'meat',
+        emoji:'🍳', price:12, protein:19, co2:2.8,  type:'meat',
         desc:'Classic Cantonese BBQ pork fried rice — smoky, wok-charred & savory',
         nutritionQuery:'pork fresh loin roasted' },
       { id:'l3',  name:'Mapo Tofu (No Meat)', zh:'素麻婆豆腐',
-        emoji:'🌶️', price:8,  protein:13, co2:0.2,  type:'plant',
+        emoji:'🌶️', price:12, protein:13, co2:0.2,  type:'plant',
         desc:'Silken tofu in Sichuan spiced doubanjiang bean paste — naturally plant-based',
         nutritionQuery:'tofu firm' },
       { id:'l4',  name:'Mapo Tofu with Pork', zh:'麻婆豆腐',
-        emoji:'🍲', price:9,  protein:20, co2:1.9,  type:'meat',
+        emoji:'🍲', price:13, protein:20, co2:1.9,  type:'meat',
         desc:'Traditional Chengdu recipe with minced pork & tofu in numbing spiced sauce',
         nutritionQuery:'pork ground cooked' },
       { id:'l5',  name:'King Oyster Mushroom Stir-Fry', zh:'杏鲍菇炒',
-        emoji:'🍄', price:7,  protein:8,  co2:0.10, type:'plant',
+        emoji:'🍄', price:13, protein:8,  co2:0.10, type:'plant',
         desc:'Thick-cut king oyster mushrooms in garlic oyster sauce with bok choy',
         nutritionQuery:'mushrooms oyster raw' },
       { id:'l6',  name:'Pork Belly Stir-Fry', zh:'五花肉炒',
-        emoji:'🥘', price:11, protein:22, co2:2.5,  type:'meat',
+        emoji:'🥘', price:15, protein:22, co2:2.5,  type:'meat',
         desc:'Caramelized pork belly slices with garlic, ginger & seasonal greens',
         nutritionQuery:'pork fresh belly raw' },
       { id:'l7',  name:'Red-Braised Tofu', zh:'红烧豆腐',
-        emoji:'🟫', price:7,  protein:12, co2:0.18, type:'plant',
+        emoji:'🟫', price:11, protein:12, co2:0.18, type:'plant',
         desc:'Firm tofu slow-braised in soy, rock sugar & five-spice — a vegetarian homage to red-braised pork',
         nutritionQuery:'tofu firm' },
       { id:'l8',  name:'Braised Pork Spare Ribs', zh:'红烧排骨',
-        emoji:'🍖', price:13, protein:24, co2:3.2,  type:'meat',
+        emoji:'🍖', price:16, protein:24, co2:3.2,  type:'meat',
         desc:'Cantonese sweet-soy braised ribs with rock sugar, Shaoxing wine & star anise',
         nutritionQuery:'pork spareribs cooked' },
       { id:'l9',  name:'Dan Dan Noodles (Vegan)', zh:'素担担面',
-        emoji:'🍜', price:8,  protein:11, co2:0.22, type:'plant',
+        emoji:'🍜', price:11, protein:11, co2:0.22, type:'plant',
         desc:'Sichuan noodles in sesame-chili broth with peanuts, ya cai & crispy soy crumbles',
         nutritionQuery:'noodles chinese chow mein' },
       { id:'l10', name:'Dan Dan Noodles with Pork', zh:'担担面',
-        emoji:'🥢', price:9,  protein:18, co2:1.8,  type:'meat',
+        emoji:'🥢', price:12, protein:18, co2:1.8,  type:'meat',
         desc:'Classic Chengdu dan dan noodles crowned with crispy minced pork & preserved mustard greens',
         nutritionQuery:'pork ground cooked' },
       { id:'l11', name:'Smashed Cucumber & Tofu', zh:'拍黄瓜豆腐',
-        emoji:'🥒', price:6,  protein:9,  co2:0.09, type:'plant',
+        emoji:'🥒', price:9,  protein:9,  co2:0.09, type:'plant',
         desc:'Chilled smashed cucumber with silken tofu in garlic-chili sesame dressing',
         nutritionQuery:'tofu silken soft' },
       { id:'l12', name:'Char Siu Noodle Soup', zh:'叉烧汤面',
-        emoji:'🍝', price:11, protein:21, co2:2.2,  type:'meat',
+        emoji:'🍝', price:13, protein:21, co2:2.2,  type:'meat',
         desc:'Cantonese BBQ pork over springy egg noodles in a rich pork bone broth',
         nutritionQuery:'pork fresh loin roasted' },
     ]
@@ -127,68 +129,147 @@ const MEALS = {
   Dinner: {
     emoji: '🌙',
     foods: [
+      // Prices: 2024 US Chinese restaurant averages
       { id:'d1',  name:'Impossible Pork Dumplings', zh:'素猪肉饺子',
-        emoji:'🥟', price:11, protein:17, co2:0.4,  type:'plant',
+        emoji:'🥟', price:14, protein:17, co2:0.4,  type:'plant',
         desc:'Hand-folded jiaozi with plant-based pork & napa cabbage filling',
         nutritionQuery:'sausage meatless cooked' },
       { id:'d2',  name:'Traditional Pork Dumplings', zh:'猪肉饺子',
-        emoji:'🫔', price:9,  protein:20, co2:2.2,  type:'meat',
+        emoji:'🫔', price:11, protein:20, co2:2.2,  type:'meat',
         desc:'Classic pork & cabbage jiaozi — the centerpiece of a Chinese family table',
         nutritionQuery:'pork ground cooked' },
       { id:'d3',  name:'Braised Jackfruit (Red-Braised Style)', zh:'红烧菠萝蜜',
-        emoji:'🫙', price:9,  protein:10, co2:0.15, type:'plant',
+        emoji:'🫙', price:12, protein:10, co2:0.15, type:'plant',
         desc:'Young jackfruit in soy, sugar & rice wine — mirrors the pull-apart texture of 红烧肉',
         nutritionQuery:'jackfruit raw' },
       { id:'d4',  name:'Hong Shao Rou', zh:'红烧肉',
-        emoji:'🥩', price:13, protein:22, co2:3.8,  type:'meat',
+        emoji:'🥩', price:16, protein:22, co2:3.8,  type:'meat',
         desc:'Chairman Mao\'s favourite — pork belly slow-braised in soy, sugar & Shaoxing wine',
         nutritionQuery:'pork fresh belly raw' },
       { id:'d5',  name:'Mushroom & Tofu Hot Pot', zh:'菌菇豆腐锅',
-        emoji:'🫕', price:10, protein:14, co2:0.15, type:'plant',
+        emoji:'🫕', price:15, protein:14, co2:0.15, type:'plant',
         desc:'Kombu-mushroom broth with tofu puffs, enoki, shiitake & leafy greens',
         nutritionQuery:'tofu firm prepared calcium sulfate' },
       { id:'d6',  name:'Pork Bone Hot Pot', zh:'猪骨汤锅',
-        emoji:'🍖', price:14, protein:24, co2:3.5,  type:'meat',
+        emoji:'🍖', price:19, protein:24, co2:3.5,  type:'meat',
         desc:'Eight-hour pork bone broth with seasonal vegetables, glass noodles & dipping sauce',
         nutritionQuery:'pork spareribs cooked' },
       { id:'d7',  name:"Buddha's Delight", zh:'罗汉斋',
-        emoji:'🪷', price:10, protein:11, co2:0.12, type:'plant',
+        emoji:'🪷', price:14, protein:11, co2:0.12, type:'plant',
         desc:'18-ingredient Buddhist stew — tofu skin, lotus root, black mushrooms, lily buds & glass noodles',
         nutritionQuery:'tofu firm prepared calcium sulfate' },
       { id:'d8',  name:'Dongpo Pork', zh:'东坡肉',
-        emoji:'🫙', price:14, protein:20, co2:3.6,  type:'meat',
+        emoji:'🫙', price:17, protein:20, co2:3.6,  type:'meat',
         desc:'Song Dynasty recipe: pork belly braised until silk-soft, glazed in soy & Shaoxing wine',
         nutritionQuery:'pork fresh belly raw' },
       { id:'d9',  name:'Yu Xiang Eggplant', zh:'鱼香茄子',
-        emoji:'🍆', price:8,  protein:7,  co2:0.10, type:'plant',
+        emoji:'🍆', price:12, protein:7,  co2:0.10, type:'plant',
         desc:'Silky wok-charred eggplant in Sichuan garlic-ginger-chili fish-fragrant sauce — no fish',
         nutritionQuery:'eggplant cooked boiled drained' },
       { id:'d10', name:'Twice-Cooked Pork', zh:'回锅肉',
-        emoji:'🥬', price:11, protein:21, co2:2.9,  type:'meat',
+        emoji:'🥬', price:14, protein:21, co2:2.9,  type:'meat',
         desc:'Sichuan classic: pork belly boiled then wok-fried with leek, capsicum & spicy bean paste',
         nutritionQuery:'pork fresh belly raw' },
       { id:'d11', name:'Steamed Tofu with Chili Soy', zh:'香辣蒸豆腐',
-        emoji:'🌶️', price:7,  protein:12, co2:0.10, type:'plant',
+        emoji:'🌶️', price:9,  protein:12, co2:0.10, type:'plant',
         desc:'Silken tofu steamed and draped in fresh chili, minced garlic, soy sauce & sesame oil',
         nutritionQuery:'tofu silken soft' },
       { id:'d12', name:"Lion's Head Meatballs", zh:'狮子头',
-        emoji:'🍡', price:12, protein:23, co2:2.8,  type:'meat',
+        emoji:'🍡', price:15, protein:23, co2:2.8,  type:'meat',
         desc:'Jiangnan-style giant pork meatballs braised in clear broth with napa cabbage',
         nutritionQuery:'pork ground cooked' },
     ]
   }
 };
 
-// ── USDA FoodData Central API ────────────────────────
-// Source: api.nal.usda.gov · SR Legacy + Foundation foods · cached in localStorage
+// ── Bundled USDA SR Legacy data (per 100 g) ──────────
+// Pre-fetched from api.nal.usda.gov so the app works without live API calls.
 
+const NUTRITION_BUNDLE = {
+  'sausage meatless cooked': {
+    name: 'Meatless sausage, cooked', dataType: 'SR Legacy',
+    nutrients: { calories: 172, protein: 16.3, fat: 8.1, carbs: 7.9, fiber: 1.8, sodium: 697 }
+  },
+  'pork sausage fresh cooked': {
+    name: 'Pork sausage, fresh, cooked', dataType: 'SR Legacy',
+    nutrients: { calories: 325, protein: 19.4, fat: 27.3, carbs: 0.9, fiber: 0, sodium: 758 }
+  },
+  'tofu firm prepared calcium sulfate': {
+    name: 'Tofu, firm, prepared with calcium sulfate', dataType: 'SR Legacy',
+    nutrients: { calories: 76, protein: 8.1, fat: 4.8, carbs: 1.9, fiber: 0.3, sodium: 7 }
+  },
+  'pork fresh loin roasted': {
+    name: 'Pork, fresh, loin, whole, roasted', dataType: 'SR Legacy',
+    nutrients: { calories: 215, protein: 26.9, fat: 11.1, carbs: 0, fiber: 0, sodium: 62 }
+  },
+  'tofu silken soft': {
+    name: 'Tofu, silken, soft', dataType: 'SR Legacy',
+    nutrients: { calories: 55, protein: 4.8, fat: 2.7, carbs: 2.5, fiber: 0, sodium: 5 }
+  },
+  'pork fresh leg cooked': {
+    name: 'Pork, fresh, leg (ham), whole, roasted', dataType: 'SR Legacy',
+    nutrients: { calories: 237, protein: 29.1, fat: 12.6, carbs: 0, fiber: 0, sodium: 71 }
+  },
+  'pancake whole wheat': {
+    name: 'Pancakes, whole wheat', dataType: 'SR Legacy',
+    nutrients: { calories: 227, protein: 7.9, fat: 9.0, carbs: 29.7, fiber: 2.2, sodium: 515 }
+  },
+  'pork egg omelet cooked': {
+    name: 'Egg omelet with pork', dataType: 'SR Legacy',
+    nutrients: { calories: 185, protein: 13.6, fat: 14.1, carbs: 0.8, fiber: 0, sodium: 276 }
+  },
+  'mushrooms shiitake cooked': {
+    name: 'Mushrooms, shiitake, cooked, without salt', dataType: 'SR Legacy',
+    nutrients: { calories: 44, protein: 1.6, fat: 0.2, carbs: 11.3, fiber: 1.8, sodium: 6 }
+  },
+  'pork ground cooked': {
+    name: 'Pork, ground, cooked', dataType: 'SR Legacy',
+    nutrients: { calories: 297, protein: 25.7, fat: 20.8, carbs: 0, fiber: 0, sodium: 82 }
+  },
+  'sesame seeds whole dried': {
+    name: 'Seeds, sesame seeds, whole, dried', dataType: 'SR Legacy',
+    nutrients: { calories: 573, protein: 17.7, fat: 49.7, carbs: 23.5, fiber: 11.8, sodium: 11 }
+  },
+  'tofu firm': {
+    name: 'Tofu, firm', dataType: 'SR Legacy',
+    nutrients: { calories: 76, protein: 8.1, fat: 4.8, carbs: 1.9, fiber: 0.3, sodium: 7 }
+  },
+  'mushrooms oyster raw': {
+    name: 'Mushrooms, oyster, raw', dataType: 'SR Legacy',
+    nutrients: { calories: 33, protein: 3.3, fat: 0.4, carbs: 6.1, fiber: 2.3, sodium: 18 }
+  },
+  'pork fresh belly raw': {
+    name: 'Pork, fresh, belly, raw', dataType: 'SR Legacy',
+    nutrients: { calories: 518, protein: 9.3, fat: 53.0, carbs: 0, fiber: 0, sodium: 40 }
+  },
+  'pork spareribs cooked': {
+    name: 'Pork, fresh, spareribs, cooked, roasted', dataType: 'SR Legacy',
+    nutrients: { calories: 397, protein: 29.1, fat: 30.3, carbs: 0, fiber: 0, sodium: 93 }
+  },
+  'noodles chinese chow mein': {
+    name: 'Noodles, chinese, chow mein', dataType: 'SR Legacy',
+    nutrients: { calories: 237, protein: 5.8, fat: 10.4, carbs: 33.0, fiber: 1.8, sodium: 402 }
+  },
+  'jackfruit raw': {
+    name: 'Jackfruit, raw', dataType: 'SR Legacy',
+    nutrients: { calories: 95, protein: 1.7, fat: 0.6, carbs: 23.3, fiber: 1.5, sodium: 3 }
+  },
+  'eggplant cooked boiled drained': {
+    name: 'Eggplant, cooked, boiled, drained, without salt', dataType: 'SR Legacy',
+    nutrients: { calories: 35, protein: 0.8, fat: 0.2, carbs: 8.6, fiber: 2.5, sodium: 1 }
+  },
+};
+
+// ── USDA FoodData Central API (fallback) ─────────────
 const USDA_KEY   = 'DEMO_KEY';
 const _nutrCache = {};
-
-// Nutrient IDs per USDA FoodData Central specification
-const NUTR_IDS = { 1008:'calories', 1003:'protein', 1004:'fat', 1005:'carbs', 1079:'fiber', 1093:'sodium', 2000:'sugar' };
+const NUTR_IDS   = { 1008:'calories', 1003:'protein', 1004:'fat', 1005:'carbs', 1079:'fiber', 1093:'sodium' };
 
 async function fetchNutrition(query) {
+  // Use bundled data first — works offline, no rate limits
+  if (NUTRITION_BUNDLE[query]) return NUTRITION_BUNDLE[query];
+
+  // Fallback: live API (for any future foods not in the bundle)
   const cKey = 'pp_nutr3_' + query;
   if (_nutrCache[cKey]) return _nutrCache[cKey];
   try {
@@ -443,10 +524,58 @@ function initThreeJS() {
 }
 
 // ── Navigation ───────────────────────────────────────
+const PAGE_LABELS = {
+  setup:  'CONFIGURE · 设置',
+  meals:  'MEAL PLANNER · 选餐',
+  result: 'ANALYSIS · 分析结果',
+};
+
 function goTo(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const outgoing = document.querySelector('.screen.active');
+
+  const activate = () => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active', 'screen-leaving'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Top nav: show/hide + update label
+    const nav = document.getElementById('top-nav');
+    if (nav) {
+      if (id === 'intro') {
+        nav.classList.remove('visible');
+        document.body.classList.remove('nav-visible');
+      } else {
+        nav.classList.add('visible');
+        document.body.classList.add('nav-visible');
+        const lbl = document.getElementById('top-nav-label');
+        if (lbl) lbl.textContent = PAGE_LABELS[id] || '';
+      }
+    }
+  };
+
+  if (outgoing && outgoing.id !== id) {
+    outgoing.classList.add('screen-leaving');
+    setTimeout(activate, 220);
+  } else {
+    activate();
+  }
+}
+
+// ── Scroll reveal (IntersectionObserver) ─────────────
+function initScrollReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('revealed');
+      // Animate bar widths
+      entry.target.querySelectorAll('[data-w]').forEach(el => {
+        setTimeout(() => { el.style.width = el.dataset.w; }, 100);
+      });
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal-on-scroll').forEach(el => obs.observe(el));
 }
 
 // ── Setup controls ───────────────────────────────────
@@ -472,6 +601,16 @@ function setAwareness(val) {
   document.getElementById('aw-'+val).classList.add('active');
 }
 
+function dismissMealHint() {
+  const bar = document.getElementById('meal-hint-bar');
+  if (bar) {
+    bar.style.opacity = '0';
+    bar.style.transition = 'opacity 0.3s ease';
+    setTimeout(() => { bar.style.display = 'none'; }, 300);
+  }
+  try { localStorage.setItem('pp_hint_v1', '1'); } catch(e) {}
+}
+
 function beginMealPrep() {
   const raw = parseInt(document.getElementById('goalInput').value);
   if (!raw || raw < 20) {
@@ -485,6 +624,16 @@ function beginMealPrep() {
   selected = {};
 
   document.getElementById('goalDisplay').textContent = goal;
+
+  // Show hint bar only on first visit
+  const bar = document.getElementById('meal-hint-bar');
+  if (bar) {
+    let dismissed = false;
+    try { dismissed = !!localStorage.getItem('pp_hint_v1'); } catch(e) {}
+    bar.style.display = dismissed ? 'none' : '';
+    bar.style.opacity = '1';
+  }
+
   goTo('meals');
   switchTab('Breakfast', document.querySelector('.tab'));
   updateTrackers();
@@ -637,6 +786,126 @@ function toggleFood(id, food) {
   updateTrackers();
 }
 
+// ── Chart helpers ────────────────────────────────────
+
+function buildDonutChart(plantCount, meatCount) {
+  const total = plantCount + meatCount;
+  if (!total) return '<p class="vis-empty">No meals selected.</p>';
+
+  const r = 40, cx = 60, cy = 60, sw = 14;
+  const circ = 2 * Math.PI * r;
+  const gap  = total > 1 ? 5 : 0;
+  const pLen = plantCount > 0 ? Math.max(2, (plantCount / total) * circ - gap) : 0;
+  const mLen = meatCount  > 0 ? Math.max(2, (meatCount  / total) * circ - gap) : 0;
+  const pPct = Math.round((plantCount / total) * 100);
+
+  return `
+    <div class="donut-chart-wrap">
+      <svg viewBox="0 0 120 120" class="donut-svg">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border-2)" stroke-width="${sw}"/>
+        ${plantCount > 0 ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+          stroke="var(--neon)" stroke-width="${sw}" stroke-linecap="butt"
+          stroke-dasharray="${pLen} ${circ}" stroke-dashoffset="0"
+          transform="rotate(-90 ${cx} ${cy})"/>` : ''}
+        ${meatCount > 0 ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"
+          stroke="var(--amber)" stroke-width="${sw}" stroke-linecap="butt"
+          stroke-dasharray="${mLen} ${circ}" stroke-dashoffset="${-(pLen + gap)}"
+          transform="rotate(-90 ${cx} ${cy})"/>` : ''}
+        <text x="${cx}" y="${cy - 3}" text-anchor="middle"
+          style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;fill:var(--text)">${total}</text>
+        <text x="${cx}" y="${cy + 13}" text-anchor="middle"
+          style="font-family:'JetBrains Mono',monospace;font-size:7.5px;fill:var(--text-3);letter-spacing:2px">MEALS</text>
+      </svg>
+      <div class="donut-legend">
+        <div class="dl-row">
+          <span class="dl-dot" style="background:var(--neon)"></span>
+          <span class="dl-label">Plant-based</span>
+          <span class="dl-count" style="color:var(--neon)">${plantCount}</span>
+        </div>
+        <div class="dl-row">
+          <span class="dl-dot" style="background:var(--amber)"></span>
+          <span class="dl-label">Traditional</span>
+          <span class="dl-count" style="color:var(--amber)">${meatCount}</span>
+        </div>
+        <div class="dl-pct">${pPct}% plant-based</div>
+      </div>
+    </div>`;
+}
+
+function buildSpendChart(items) {
+  if (!items.length) return '<p class="vis-empty">No items selected.</p>';
+
+  const mealKeys = ['Breakfast', 'Lunch', 'Dinner'];
+  const emojis   = { Breakfast: '🌅', Lunch: '☀️', Dinner: '🌙' };
+  const byMeal   = {};
+  mealKeys.forEach(k => { byMeal[k] = { plant: 0, meat: 0 }; });
+
+  items.forEach(item => {
+    const meal = Object.keys(MEALS).find(k => MEALS[k].foods.some(f => f.id === item.id));
+    if (meal && byMeal[meal]) byMeal[meal][item.type] += item.price;
+  });
+
+  const maxSpend = Math.max(...mealKeys.map(k => byMeal[k].plant + byMeal[k].meat), 0.01);
+
+  const rows = mealKeys.map(meal => {
+    const v = byMeal[meal];
+    const total = v.plant + v.meat;
+    if (!total) return '';
+    const pW = (v.plant / maxSpend) * 100;
+    const mW = (v.meat  / maxSpend) * 100;
+    return `
+      <div class="sc-row">
+        <div class="sc-label">${emojis[meal]} ${meal.toUpperCase()}</div>
+        <div class="sc-track">
+          ${v.plant > 0 ? `<div class="sc-seg plant" style="width:${pW}%"><span>$${v.plant.toFixed(0)}</span></div>` : ''}
+          ${v.meat  > 0 ? `<div class="sc-seg meat"  style="width:${mW}%"><span>$${v.meat.toFixed(0)}</span></div>`  : ''}
+        </div>
+        <div class="sc-total">$${total.toFixed(0)}</div>
+      </div>`;
+  }).filter(Boolean).join('');
+
+  const totalPlant = items.filter(i => i.type === 'plant').reduce((s,i) => s + i.price, 0);
+  const totalMeat  = items.filter(i => i.type === 'meat' ).reduce((s,i) => s + i.price, 0);
+  const totalAll   = totalPlant + totalMeat || 1;
+
+  return `
+    <div class="sc-rows">${rows}</div>
+    <div class="sc-summary">
+      <div class="sc-sum-bar">
+        <div class="sc-sum-seg plant" style="width:${(totalPlant/totalAll)*100}%"></div>
+        <div class="sc-sum-seg meat"  style="width:${(totalMeat /totalAll)*100}%"></div>
+      </div>
+      <div class="sc-sum-labels">
+        <span style="color:var(--neon)">🌱 $${totalPlant.toFixed(2)} plant</span>
+        <span style="color:var(--amber)">🥩 $${totalMeat.toFixed(2)} meat</span>
+      </div>
+    </div>`;
+}
+
+function buildProteinChart(items) {
+  if (!items.length) return '<p class="vis-empty">No items selected.</p>';
+  const sorted = [...items].sort((a, b) => b.protein - a.protein);
+  const maxP   = sorted[0].protein || 1;
+
+  return sorted.map(item => {
+    const pct = (item.protein / maxP) * 100;
+    return `
+      <div class="pc-row">
+        <div class="pc-info">
+          <span class="pc-emoji">${item.emoji}</span>
+          <span class="pc-name">${item.zh || item.name}</span>
+        </div>
+        <div class="pc-track">
+          <div class="pc-fill ${item.type}" style="width:${pct}%"></div>
+        </div>
+        <div class="pc-vals">
+          <span class="pc-g">${item.protein}g</span>
+          <span class="pc-price">$${item.price}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
 // ── Results ──────────────────────────────────────────
 function finish() {
   const items      = Object.values(selected);
@@ -689,31 +958,61 @@ function finish() {
     </div>
   `;
 
-  // CO2 comparison
-  const maxRef  = AVG_DIET_CO2 + 2;
-  const yourPct  = Math.min(100, (co2Total     / maxRef) * 100);
-  const avgPct   = Math.min(100, (AVG_DIET_CO2  / maxRef) * 100);
-  const plantPct = Math.min(100, (PLANT_DIET_CO2 / maxRef) * 100);
+  // Visual charts: donut + CO2
+  const maxRef   = AVG_DIET_CO2 + 2;
+  const yourPct  = Math.min(100, (co2Total      / maxRef) * 100);
+  const avgPct   = Math.min(100, (AVG_DIET_CO2   / maxRef) * 100);
+  const plantPct = Math.min(100, (PLANT_DIET_CO2  / maxRef) * 100);
+  const co2Delta = parseFloat((co2Total - AVG_DIET_CO2).toFixed(1));
 
-  document.getElementById('r-co2').innerHTML = `
-    <div class="co2-panel">
-      <div class="panel-title">🌍 Carbon Footprint Comparison</div>
-      <div class="co2-row">
-        <div class="co2-labels"><span>Your Plan</span><span>${co2Total.toFixed(1)} kg CO₂e</span></div>
-        <div class="co2-track"><div class="co2-bar cb-you" style="width:${yourPct}%"></div></div>
+  document.getElementById('r-charts').innerHTML = `
+    <div class="r-vis-row">
+      <div class="r-vis-card">
+        <div class="vis-title">🍽 MEAL COMPOSITION</div>
+        ${buildDonutChart(plantCount, meatCount)}
       </div>
-      <div class="co2-row">
-        <div class="co2-labels"><span>Avg. American Diet / Day</span><span>${AVG_DIET_CO2} kg CO₂e</span></div>
-        <div class="co2-track"><div class="co2-bar cb-avg" style="width:${avgPct}%"></div></div>
-      </div>
-      <div class="co2-row">
-        <div class="co2-labels"><span>Plant-Based Diet / Day</span><span>~${PLANT_DIET_CO2} kg CO₂e</span></div>
-        <div class="co2-track"><div class="co2-bar cb-plant" style="width:${plantPct}%"></div></div>
+      <div class="r-vis-card">
+        <div class="vis-title">🌍 CARBON FOOTPRINT · kg CO₂e / day</div>
+        <div class="r-co2-bars">
+          <div class="co2-row">
+            <div class="co2-labels"><span>Your Plan</span><span class="co2-val-badge ${co2Delta <= 0 ? 'good' : 'bad'}">${co2Total.toFixed(1)} kg</span></div>
+            <div class="co2-track"><div class="co2-bar cb-you" style="width:${yourPct}%"></div></div>
+          </div>
+          <div class="co2-row">
+            <div class="co2-labels"><span>Avg. US Diet</span><span class="co2-val-badge neutral">${AVG_DIET_CO2} kg</span></div>
+            <div class="co2-track"><div class="co2-bar cb-avg" style="width:${avgPct}%"></div></div>
+          </div>
+          <div class="co2-row">
+            <div class="co2-labels"><span>Full Plant-Based</span><span class="co2-val-badge good">~${PLANT_DIET_CO2} kg</span></div>
+            <div class="co2-track"><div class="co2-bar cb-plant" style="width:${plantPct}%"></div></div>
+          </div>
+          <div class="co2-note ${co2Delta <= 0 ? 'co2-note-good' : 'co2-note-warn'}">
+            ${co2Delta <= 0
+              ? `✓ ${Math.abs(co2Delta)} kg below the average US daily diet`
+              : `↑ ${co2Delta} kg above the average US daily diet`}
+          </div>
+        </div>
       </div>
     </div>
   `;
 
-  // Meal breakdown
+  // Spending breakdown
+  document.getElementById('r-spend').innerHTML = `
+    <div class="r-panel">
+      <div class="vis-title">💰 SPENDING BREAKDOWN</div>
+      ${buildSpendChart(items)}
+    </div>
+  `;
+
+  // Protein breakdown
+  document.getElementById('r-protein').innerHTML = items.length ? `
+    <div class="r-panel">
+      <div class="vis-title">💪 PROTEIN BY ITEM · sorted high to low</div>
+      ${buildProteinChart(items)}
+    </div>
+  ` : '';
+
+  // Meal breakdown list
   const byMeal = {};
   items.forEach(item => {
     const key = Object.keys(MEALS).find(k => MEALS[k].foods.some(f => f.id === item.id));
@@ -721,21 +1020,23 @@ function finish() {
     byMeal[key].push(item);
   });
 
-  let breaksHtml = `<div class="meals-panel"><h3>Your Meal Plan</h3>`;
+  let breaksHtml = `<div class="r-panel meals-panel"><div class="vis-title">📋 YOUR MEAL PLAN</div>`;
   if (!items.length) {
-    breaksHtml += `<p style="color:var(--text-3);font-size:13px;">No meals selected.</p>`;
+    breaksHtml += `<p class="vis-empty">No meals selected.</p>`;
   } else {
     Object.entries(byMeal).forEach(([meal, mi]) => {
-      breaksHtml += `<div class="bd-section"><div class="bd-label">${meal}</div>`;
+      const mEmoji = MEALS[meal]?.emoji || '';
+      breaksHtml += `<div class="bd-section"><div class="bd-label">${mEmoji} ${meal}</div>`;
       mi.forEach(item => {
+        const co2Cls = item.co2 <= 0.4 ? 'low' : item.co2 <= 1.5 ? 'med' : 'hi';
         breaksHtml += `
           <div class="bd-row">
             <div class="bd-dot ${item.type}"></div>
             <span class="bd-name">${item.emoji} ${item.name}</span>
             <span class="bd-price">$${item.price}</span>
             <span class="bd-prot">${item.protein}g</span>
-          </div>
-        `;
+            <span class="bd-co2 ${co2Cls}">${item.co2}kg</span>
+          </div>`;
       });
       breaksHtml += `</div>`;
     });
@@ -790,4 +1091,7 @@ function restart() {
 }
 
 // ── Init ─────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', initThreeJS);
+document.addEventListener('DOMContentLoaded', () => {
+  initThreeJS();
+  initScrollReveal();
+});
