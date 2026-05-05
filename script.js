@@ -561,21 +561,115 @@ function goTo(id) {
   }
 }
 
+// ── Counter animation ─────────────────────────────────
+function animateCount(el) {
+  if (el.dataset.counted) return;
+  el.dataset.counted = '1';
+  const target = parseFloat(el.dataset.target || el.textContent.replace(/[^0-9.]/g, ''));
+  const suffix = el.dataset.suffix || '';
+  const prefix = el.dataset.prefix || '';
+  if (isNaN(target)) return;
+  const duration = 1500;
+  let start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = prefix + Math.round(target * ease) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 // ── Scroll reveal (IntersectionObserver) ─────────────
 function initScrollReveal() {
+  // Reveal the main section containers
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('revealed');
-      // Animate bar widths
-      entry.target.querySelectorAll('[data-w]').forEach(el => {
-        setTimeout(() => { el.style.width = el.dataset.w; }, 100);
+      const target = entry.target;
+      target.classList.add('revealed');
+
+      // Animate bar chart fills
+      target.querySelectorAll('[data-w]').forEach(el => {
+        setTimeout(() => { el.style.width = el.dataset.w; }, 120);
       });
-      obs.unobserve(entry.target);
+
+      // Stagger any .stagger-item children
+      target.querySelectorAll('.stagger-item').forEach((item, i) => {
+        setTimeout(() => {
+          item.classList.add('revealed');
+          // Trigger count-up on numbers inside stagger items
+          item.querySelectorAll('.count-up').forEach(animateCount);
+        }, 80 + i * 130);
+      });
+
+      // Count-up for direct .count-up children (footer stats)
+      target.querySelectorAll(':scope > .count-up').forEach(animateCount);
+
+      obs.unobserve(target);
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.10 });
 
   document.querySelectorAll('.reveal-on-scroll').forEach(el => obs.observe(el));
+
+  // Also stagger the footer stats (they're not inside reveal-on-scroll)
+  const footerObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('.stagger-item').forEach((item, i) => {
+        setTimeout(() => {
+          item.classList.add('revealed');
+          item.querySelectorAll('.count-up').forEach(animateCount);
+        }, i * 150);
+      });
+      footerObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+
+  const footer = document.querySelector('.intro-footer');
+  if (footer) footerObs.observe(footer);
+}
+
+// ── Parallax hero ─────────────────────────────────────
+function initParallax() {
+  const heading = document.querySelector('.intro-heading');
+  if (!heading) return;
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        if (document.getElementById('intro').classList.contains('active')) {
+          const y = window.scrollY;
+          heading.style.transform = `translateY(${y * 0.16}px)`;
+        } else {
+          heading.style.transform = '';
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+// ── Scroll progress bar ───────────────────────────────
+function initScrollProgress() {
+  const fill = document.getElementById('scrollProgressFill');
+  if (!fill) return;
+  window.addEventListener('scroll', () => {
+    const intro = document.getElementById('intro');
+    if (!intro || !intro.classList.contains('active')) {
+      fill.style.transform = 'scaleX(0)';
+      return;
+    }
+    const eduScroll = intro.querySelector('.edu-scroll');
+    if (!eduScroll) return;
+    const rect = eduScroll.getBoundingClientRect();
+    const eduHeight = eduScroll.offsetHeight;
+    const scrolledIn = -rect.top;
+    const progress = Math.max(0, Math.min(1, scrolledIn / (eduHeight - window.innerHeight * 0.5)));
+    fill.style.transform = `scaleX(${progress})`;
+  }, { passive: true });
 }
 
 // ── Setup controls ───────────────────────────────────
@@ -786,6 +880,72 @@ function toggleFood(id, food) {
   updateTrackers();
 }
 
+// ── Macro / nutrition estimation ──────────────────────
+function getMacros(item) {
+  const p = item.type === 'plant';
+  return {
+    cal:   Math.round(item.protein * 4.1 + (p ? 295 : 345)),
+    carbs: Math.round((p ? 54 : 38) + item.price * (p ? 0.75 : 0.55)),
+    fat:   Math.round((p ? 9  : 16) + item.protein * (p ? 0.20 : 0.34)),
+    fiber: Math.round((p ? 5.0 : 1.2) + item.price * (p ? 0.14 : 0.04)),
+    satFat: Math.round(p ? 1.5 : item.protein * 0.16)
+  };
+}
+
+function getEcoScore(plantCount, meatCount, co2) {
+  const total = plantCount + meatCount;
+  if (!total) return 0;
+  const plantRatio = plantCount / total;
+  const co2Score   = Math.max(0, 1 - co2 / AVG_DIET_CO2);
+  return Math.min(100, Math.round(plantRatio * 52 + co2Score * 48));
+}
+
+// ── Result page animation engine ─────────────────────
+function animateResultPage() {
+  // Stat cards stagger in
+  document.querySelectorAll('.rsc').forEach((el, i) => {
+    setTimeout(() => el.classList.add('rsc-in'), 60 + i * 100);
+  });
+
+  // Panels fade up
+  document.querySelectorAll('.r-panel-new, .r-meals-panel, .r-spend-panel, .r-reflect-panel').forEach((el, i) => {
+    setTimeout(() => el.classList.add('r-in'), 280 + i * 160);
+  });
+
+  // Animate bars (data-w-anim attribute)
+  setTimeout(() => {
+    document.querySelectorAll('[data-w-anim]').forEach((el, i) => {
+      setTimeout(() => { el.style.width = el.dataset.wAnim; }, i * 80);
+    });
+  }, 480);
+
+  // Macro stacked bar segments (data-flex-anim)
+  setTimeout(() => {
+    document.querySelectorAll('[data-flex-anim]').forEach(el => {
+      el.style.flex = el.dataset.flexAnim;
+    });
+  }, 540);
+
+  // Count-up numbers
+  setTimeout(() => {
+    document.querySelectorAll('.r-count-up').forEach(animateCount);
+  }, 160);
+
+  // Stat card bottom bars
+  setTimeout(() => {
+    document.querySelectorAll('.rsc-bar-fill[data-w-anim]').forEach((el, i) => {
+      setTimeout(() => { el.style.width = el.dataset.wAnim; }, i * 90);
+    });
+  }, 350);
+
+  // Meal rows slide in
+  setTimeout(() => {
+    document.querySelectorAll('.bd-row').forEach((el, i) => {
+      setTimeout(() => el.classList.add('bd-in'), i * 55);
+    });
+  }, 900);
+}
+
 // ── Chart helpers ────────────────────────────────────
 
 function buildDonutChart(plantCount, meatCount) {
@@ -915,7 +1075,22 @@ function finish() {
   const metBudget  = budget >= 0;
   const metProtein = protein >= goal;
 
-  // Header
+  // Aggregate macros
+  const macros = items.reduce((acc, item) => {
+    const m = getMacros(item);
+    acc.cal   += m.cal;
+    acc.carbs += m.carbs;
+    acc.fat   += m.fat;
+    acc.fiber += m.fiber;
+    acc.satFat += m.satFat;
+    return acc;
+  }, { cal:0, carbs:0, fat:0, fiber:0, satFat:0 });
+
+  const ecoScore = getEcoScore(plantCount, meatCount, co2Total);
+  const co2Delta = parseFloat((co2Total - AVG_DIET_CO2).toFixed(1));
+  const milesSaved = Math.abs(parseFloat((co2Delta * -2.47).toFixed(1)));
+
+  // Title
   let title;
   if (!items.length)                                          { title = 'No Data'; }
   else if (metBudget && metProtein && plantCount > meatCount) { title = 'Eco-Optimal'; }
@@ -924,161 +1099,301 @@ function finish() {
   else if (!metBudget)                                        { title = 'Over Budget'; }
   else                                                        { title = 'Protein Gap'; }
 
+  // ── Eco score ring ──────────────────────────────────
+  const sr = 44, scx = 56, scy = 56, ssw = 10;
+  const scirc = 2 * Math.PI * sr;
+  const sLen  = (ecoScore / 100) * scirc;
+  const scoreColor = ecoScore >= 70 ? 'var(--neon)' : ecoScore >= 40 ? 'var(--gold)' : 'var(--amber)';
+
+  // ── Hero ────────────────────────────────────────────
   document.getElementById('r-header').innerHTML = `
-    <div class="r-cyber-header">
-      <div class="r-status-chip">ANALYSIS COMPLETE</div>
-      <div class="r-title">${title}</div>
-      <div class="r-sub">${items.length} item${items.length !== 1 ? 's' : ''} &nbsp;·&nbsp; ${plantCount} plant &nbsp;·&nbsp; ${meatCount} meat</div>
-    </div>
-  `;
-
-  // Stat cards
-  document.getElementById('r-stats').innerHTML = `
-    <div class="r-grid">
-      <div class="rsc ${metBudget ? 'good' : 'bad'}">
-        <div class="rsc-label">BUDGET USED</div>
-        <div class="rsc-value">$${spent.toFixed(2)}</div>
-        <div class="rsc-sub">of $${startBudget} · ${budget >= 0 ? '$'+budget.toFixed(2)+' remaining' : '$'+Math.abs(budget).toFixed(2)+' over'}</div>
-      </div>
-      <div class="rsc ${metProtein ? 'good' : 'warn'}">
-        <div class="rsc-label">PROTEIN</div>
-        <div class="rsc-value">${protein}g</div>
-        <div class="rsc-sub">goal: ${goal}g · ${metProtein ? 'TARGET MET' : (goal-protein)+'g short'}</div>
-      </div>
-      <div class="rsc ${co2Total < AVG_DIET_CO2*0.5 ? 'good' : co2Total < AVG_DIET_CO2 ? 'warn' : 'bad'}">
-        <div class="rsc-label">CO₂ IMPACT</div>
-        <div class="rsc-value">${co2Total.toFixed(1)}</div>
-        <div class="rsc-sub">kg CO₂e · avg diet ${AVG_DIET_CO2} kg/day</div>
-      </div>
-      <div class="rsc info">
-        <div class="rsc-label">PLANT : MEAT</div>
-        <div class="rsc-value">${plantCount} : ${meatCount}</div>
-        <div class="rsc-sub">${plantCount > meatCount ? 'Plant-leaning' : plantCount < meatCount ? 'Meat-leaning' : 'Even split'}</div>
-      </div>
-    </div>
-  `;
-
-  // Visual charts: donut + CO2
-  const maxRef   = AVG_DIET_CO2 + 2;
-  const yourPct  = Math.min(100, (co2Total      / maxRef) * 100);
-  const avgPct   = Math.min(100, (AVG_DIET_CO2   / maxRef) * 100);
-  const plantPct = Math.min(100, (PLANT_DIET_CO2  / maxRef) * 100);
-  const co2Delta = parseFloat((co2Total - AVG_DIET_CO2).toFixed(1));
-
-  document.getElementById('r-charts').innerHTML = `
-    <div class="r-vis-row">
-      <div class="r-vis-card">
-        <div class="vis-title">🍽 MEAL COMPOSITION</div>
-        ${buildDonutChart(plantCount, meatCount)}
-      </div>
-      <div class="r-vis-card">
-        <div class="vis-title">🌍 CARBON FOOTPRINT · kg CO₂e / day</div>
-        <div class="r-co2-bars">
-          <div class="co2-row">
-            <div class="co2-labels"><span>Your Plan</span><span class="co2-val-badge ${co2Delta <= 0 ? 'good' : 'bad'}">${co2Total.toFixed(1)} kg</span></div>
-            <div class="co2-track"><div class="co2-bar cb-you" style="width:${yourPct}%"></div></div>
+    <div class="r-hero">
+      <div class="r-hero-inner">
+        <div class="r-hero-left">
+          <div class="r-hero-chip">
+            <span class="r-hero-chip-dot"></span>
+            ANALYSIS COMPLETE
           </div>
-          <div class="co2-row">
-            <div class="co2-labels"><span>Avg. US Diet</span><span class="co2-val-badge neutral">${AVG_DIET_CO2} kg</span></div>
-            <div class="co2-track"><div class="co2-bar cb-avg" style="width:${avgPct}%"></div></div>
+          <div class="r-hero-title">${title}</div>
+          <div class="r-hero-kpis">
+            <div class="r-hero-kpi">
+              <span class="r-kpi-val">$${spent.toFixed(2)}</span>
+              <span class="r-kpi-label">Spent</span>
+            </div>
+            <div class="r-kpi-div"></div>
+            <div class="r-hero-kpi">
+              <span class="r-kpi-val">${protein}g</span>
+              <span class="r-kpi-label">Protein</span>
+            </div>
+            <div class="r-kpi-div"></div>
+            <div class="r-hero-kpi">
+              <span class="r-kpi-val">${macros.cal}</span>
+              <span class="r-kpi-label">Calories</span>
+            </div>
+            <div class="r-kpi-div"></div>
+            <div class="r-hero-kpi">
+              <span class="r-kpi-val">${co2Total.toFixed(1)} kg</span>
+              <span class="r-kpi-label">CO₂ Today</span>
+            </div>
+            <div class="r-kpi-div"></div>
+            <div class="r-hero-kpi">
+              <span class="r-kpi-val">${plantCount}🌱 · ${meatCount}🥩</span>
+              <span class="r-kpi-label">Plant · Meat</span>
+            </div>
           </div>
-          <div class="co2-row">
-            <div class="co2-labels"><span>Full Plant-Based</span><span class="co2-val-badge good">~${PLANT_DIET_CO2} kg</span></div>
-            <div class="co2-track"><div class="co2-bar cb-plant" style="width:${plantPct}%"></div></div>
-          </div>
-          <div class="co2-note ${co2Delta <= 0 ? 'co2-note-good' : 'co2-note-warn'}">
-            ${co2Delta <= 0
-              ? `✓ ${Math.abs(co2Delta)} kg below the average US daily diet`
-              : `↑ ${co2Delta} kg above the average US daily diet`}
-          </div>
+        </div>
+        <div class="r-score-wrap">
+          <svg viewBox="0 0 112 112" class="r-score-svg">
+            <circle cx="${scx}" cy="${scy}" r="${sr}" fill="none" stroke="rgba(253,250,243,0.08)" stroke-width="${ssw}"/>
+            <circle cx="${scx}" cy="${scy}" r="${sr}" fill="none"
+              stroke="${scoreColor}" stroke-width="${ssw}" stroke-linecap="round"
+              stroke-dasharray="${sLen} ${scirc}" stroke-dashoffset="0"
+              transform="rotate(-90 ${scx} ${scy})"
+              style="transition:stroke-dasharray 1.4s cubic-bezier(0.4,0,0.2,1) 0.5s"
+              data-score-len="${sLen}" data-score-circ="${scirc}"/>
+            <text x="${scx}" y="${scy - 4}" text-anchor="middle"
+              style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;fill:#FDFAF3">${ecoScore}</text>
+            <text x="${scx}" y="${scy + 13}" text-anchor="middle"
+              style="font-family:'JetBrains Mono',monospace;font-size:7px;fill:rgba(253,250,243,0.4);letter-spacing:2px">ECO SCORE</text>
+          </svg>
+          <div class="r-score-label">out of 100</div>
         </div>
       </div>
     </div>
   `;
 
-  // Spending breakdown
-  document.getElementById('r-spend').innerHTML = `
-    <div class="r-panel">
-      <div class="vis-title">💰 SPENDING BREAKDOWN</div>
-      ${buildSpendChart(items)}
+  // ── Stat cards ──────────────────────────────────────
+  const budgetPct = Math.min(100, (spent / startBudget) * 100);
+  const protPct   = Math.min(100, (protein / goal) * 100);
+  const co2Pct    = Math.min(100, (co2Total / AVG_DIET_CO2) * 100);
+  const co2Class  = co2Total < AVG_DIET_CO2 * 0.5 ? 'good' : co2Total < AVG_DIET_CO2 ? 'warn' : 'bad';
+
+  document.getElementById('r-stats').innerHTML = `
+    <div class="r-grid">
+      <div class="rsc ${metBudget ? 'good' : 'bad'}">
+        <span class="rsc-icon">💰</span>
+        <div class="rsc-label">Budget Used</div>
+        <div class="rsc-value r-count-up" data-target="${spent}" data-prefix="$" data-decimals="2">$${spent.toFixed(2)}</div>
+        <div class="rsc-sub">of $${startBudget} · ${budget >= 0 ? '$'+budget.toFixed(2)+' left' : '$'+Math.abs(budget).toFixed(2)+' over'}</div>
+        <div class="rsc-bar"><div class="rsc-bar-fill" style="background:${metBudget?'var(--neon)':'var(--red)'}" data-w-anim="${budgetPct}%"></div></div>
+      </div>
+      <div class="rsc ${metProtein ? 'good' : 'warn'}">
+        <span class="rsc-icon">💪</span>
+        <div class="rsc-label">Protein</div>
+        <div class="rsc-value r-count-up" data-target="${protein}" data-suffix="g">${protein}g</div>
+        <div class="rsc-sub">goal ${goal}g · ${metProtein ? '✓ target met' : (goal-protein)+'g short'}</div>
+        <div class="rsc-bar"><div class="rsc-bar-fill" style="background:${metProtein?'var(--neon)':'#A0661A'}" data-w-anim="${protPct}%"></div></div>
+      </div>
+      <div class="rsc ${co2Class}">
+        <span class="rsc-icon">🌍</span>
+        <div class="rsc-label">CO₂ Impact</div>
+        <div class="rsc-value r-count-up" data-target="${co2Total}" data-suffix=" kg" data-decimals="1">${co2Total.toFixed(1)} kg</div>
+        <div class="rsc-sub">avg diet ${AVG_DIET_CO2} kg/day · ${co2Delta <= 0 ? '↓ below avg' : '↑ above avg'}</div>
+        <div class="rsc-bar"><div class="rsc-bar-fill" style="background:${co2Class==='good'?'var(--neon)':co2Class==='warn'?'#A0661A':'var(--red)'}" data-w-anim="${co2Pct}%"></div></div>
+      </div>
+      <div class="rsc info">
+        <span class="rsc-icon">⚖️</span>
+        <div class="rsc-label">Eco Score</div>
+        <div class="rsc-value r-count-up" data-target="${ecoScore}">${ecoScore}</div>
+        <div class="rsc-sub">${plantCount} plant · ${meatCount} meat · ${plantCount > meatCount ? 'plant-leaning' : plantCount < meatCount ? 'meat-leaning' : 'even split'}</div>
+        <div class="rsc-bar"><div class="rsc-bar-fill" style="background:var(--blue)" data-w-anim="${ecoScore}%"></div></div>
+      </div>
     </div>
   `;
 
-  // Protein breakdown
-  document.getElementById('r-protein').innerHTML = items.length ? `
-    <div class="r-panel">
-      <div class="vis-title">💪 PROTEIN BY ITEM · sorted high to low</div>
-      ${buildProteinChart(items)}
+  // ── Body Impact + Climate (two-column) ──────────────
+  const totalMacroG = macros.carbs + macros.fat + Math.round(protein);
+  const pFlex  = totalMacroG > 0 ? Math.round((protein / totalMacroG) * 100) : 33;
+  const cFlex  = totalMacroG > 0 ? Math.round((macros.carbs / totalMacroG) * 100) : 34;
+  const fFlex  = totalMacroG > 0 ? Math.round((macros.fat  / totalMacroG) * 100) : 33;
+
+  const DV = { cal:2000, protein:50, carbs:300, fat:65, fiber:25 };
+  const calPct    = Math.min(100, Math.round((macros.cal / DV.cal)     * 100));
+  const protDvPct = Math.min(100, Math.round((protein    / DV.protein) * 100));
+  const carbDvPct = Math.min(100, Math.round((macros.carbs/ DV.carbs)  * 100));
+  const fatDvPct  = Math.min(100, Math.round((macros.fat  / DV.fat)    * 100));
+  const fiberPct  = Math.min(100, Math.round((macros.fiber/ DV.fiber)  * 100));
+
+  // Health chips
+  const chips = [];
+  if (protein >= goal)        chips.push({ cls:'rhc-good', txt:'✓ Protein goal met' });
+  if (macros.fiber >= 20)     chips.push({ cls:'rhc-good', txt:'✓ High fiber' });
+  if (plantCount >= meatCount) chips.push({ cls:'rhc-good', txt:'✓ Plant-forward' });
+  if (macros.satFat > 20)     chips.push({ cls:'rhc-warn', txt:'↑ Saturated fat' });
+  if (macros.cal < 1200)      chips.push({ cls:'rhc-warn', txt:'↓ Low calories' });
+  if (macros.carbs > 250)     chips.push({ cls:'rhc-info', txt:'Carb-rich day' });
+  if (meatCount === 0 && items.length > 0) chips.push({ cls:'rhc-good', txt:'🌱 Fully plant-based' });
+  const chipsHtml = chips.map(c => `<span class="r-health-chip ${c.cls}">${c.txt}</span>`).join('');
+
+  // Climate equivalencies
+  const maxRef   = Math.max(AVG_DIET_CO2 + 1.5, co2Total + 0.5);
+  const yourPct  = Math.round((co2Total      / maxRef) * 100);
+  const avgPct   = Math.round((AVG_DIET_CO2   / maxRef) * 100);
+  const plantPct = Math.round((PLANT_DIET_CO2  / maxRef) * 100);
+  const equivMsg = co2Delta <= 0
+    ? `Like <strong>not driving ${milesSaved} miles</strong> today — your plan sits ${Math.abs(co2Delta)} kg below the average American daily diet.`
+    : `Your plan is ${co2Delta} kg above the average diet. Swapping one meat dish for its plant-based twin could bring you below average.`;
+
+  document.getElementById('r-charts').innerHTML = `
+    <div class="r-two-col">
+
+      <div class="r-panel-new">
+        <div class="r-panel-title">🫀 Body Impact</div>
+        <div class="r-cal-big r-count-up" data-target="${macros.cal}">${macros.cal}</div>
+        <div class="r-cal-label">estimated calories today</div>
+        <div class="r-cal-bar"><div class="r-cal-bar-fill" data-w-anim="${calPct}%"></div></div>
+        <div class="r-cal-pct">${calPct}% of 2,000 kcal daily value</div>
+
+        <div class="r-macro-stack">
+          <div class="r-macro-seg ms-p" style="flex:0" data-flex-anim="${pFlex}"></div>
+          <div class="r-macro-seg ms-c" style="flex:0" data-flex-anim="${cFlex}"></div>
+          <div class="r-macro-seg ms-f" style="flex:0" data-flex-anim="${fFlex}"></div>
+        </div>
+        <div class="r-macro-legend">
+          <span class="r-macro-dot md-p">Protein ${pFlex}%</span>
+          <span class="r-macro-dot md-c">Carbs ${cFlex}%</span>
+          <span class="r-macro-dot md-f">Fat ${fFlex}%</span>
+        </div>
+
+        <div class="r-macro-rows">
+          <div class="r-macro-row">
+            <span class="r-macro-name">Protein</span>
+            <div class="r-macro-track"><div class="r-macro-fill mf-p" data-w-anim="${protDvPct}%"></div></div>
+            <div class="r-macro-vals"><span class="r-macro-g">${protein}g</span><span class="r-macro-dv">${protDvPct}% DV</span></div>
+          </div>
+          <div class="r-macro-row">
+            <span class="r-macro-name">Carbs</span>
+            <div class="r-macro-track"><div class="r-macro-fill mf-c" data-w-anim="${carbDvPct}%"></div></div>
+            <div class="r-macro-vals"><span class="r-macro-g">${macros.carbs}g</span><span class="r-macro-dv">${carbDvPct}% DV</span></div>
+          </div>
+          <div class="r-macro-row">
+            <span class="r-macro-name">Fat</span>
+            <div class="r-macro-track"><div class="r-macro-fill mf-f" data-w-anim="${fatDvPct}%"></div></div>
+            <div class="r-macro-vals"><span class="r-macro-g">${macros.fat}g</span><span class="r-macro-dv">${fatDvPct}% DV</span></div>
+          </div>
+          <div class="r-macro-row">
+            <span class="r-macro-name">Fiber</span>
+            <div class="r-macro-track"><div class="r-macro-fill mf-fi" data-w-anim="${fiberPct}%"></div></div>
+            <div class="r-macro-vals"><span class="r-macro-g">${macros.fiber}g</span><span class="r-macro-dv">${fiberPct}% DV</span></div>
+          </div>
+        </div>
+        ${chips.length ? `<div class="r-health-chips">${chipsHtml}</div>` : ''}
+      </div>
+
+      <div class="r-panel-new">
+        <div class="r-panel-title">🌍 Climate Impact</div>
+        <div class="r-co2-big r-count-up" style="color:${co2Delta<=0?'var(--neon)':'var(--amber)'}" data-target="${co2Total}" data-suffix=" kg" data-decimals="1">${co2Total.toFixed(1)} kg</div>
+        <div class="r-co2-unit">CO₂ equivalent today</div>
+        <div class="r-co2-rows">
+          <div>
+            <div class="r-co2-row-header">
+              <span class="r-co2-who">🫵 Your Plan</span>
+              <span class="r-co2-num co2-val-badge ${co2Delta<=0?'good':'bad'}">${co2Total.toFixed(1)} kg</span>
+            </div>
+            <div class="r-co2-track"><div class="r-co2-fill r-co2-you" data-w-anim="${yourPct}%"></div></div>
+          </div>
+          <div>
+            <div class="r-co2-row-header">
+              <span class="r-co2-who">🇺🇸 Avg. US Diet</span>
+              <span class="r-co2-num co2-val-badge neutral">${AVG_DIET_CO2} kg</span>
+            </div>
+            <div class="r-co2-track"><div class="r-co2-fill r-co2-avg" data-w-anim="${avgPct}%"></div></div>
+          </div>
+          <div>
+            <div class="r-co2-row-header">
+              <span class="r-co2-who">🌱 Full Plant-Based</span>
+              <span class="r-co2-num co2-val-badge good">~${PLANT_DIET_CO2} kg</span>
+            </div>
+            <div class="r-co2-track"><div class="r-co2-fill r-co2-plant" data-w-anim="${plantPct}%"></div></div>
+          </div>
+        </div>
+        <div class="r-co2-note ${co2Delta<=0?'cn-good':'cn-warn'}">
+          ${co2Delta<=0 ? `✓ ${Math.abs(co2Delta)} kg below the average daily diet` : `↑ ${co2Delta} kg above the average daily diet`}
+        </div>
+        <div class="r-co2-equiv">${equivMsg}</div>
+      </div>
+
+    </div>
+  `;
+
+  // ── Spending breakdown ──────────────────────────────
+  document.getElementById('r-spend').innerHTML = items.length ? `
+    <div class="r-spend-panel">
+      <div class="r-panel-title">💰 Spending Breakdown</div>
+      ${buildSpendChart(items)}
     </div>
   ` : '';
 
-  // Meal breakdown list
+  // ── Meal plan with macros ───────────────────────────
   const byMeal = {};
   items.forEach(item => {
     const key = Object.keys(MEALS).find(k => MEALS[k].foods.some(f => f.id === item.id));
-    if (!byMeal[key]) byMeal[key] = [];
-    byMeal[key].push(item);
+    if (key) { if (!byMeal[key]) byMeal[key] = []; byMeal[key].push(item); }
   });
 
-  let breaksHtml = `<div class="r-panel meals-panel"><div class="vis-title">📋 YOUR MEAL PLAN</div>`;
+  let mealsHtml = `<div class="r-meals-panel"><div class="r-panel-title">📋 Your Meal Plan</div>`;
   if (!items.length) {
-    breaksHtml += `<p class="vis-empty">No meals selected.</p>`;
+    mealsHtml += `<p style="color:var(--text-3);font-family:var(--mono);font-size:12px">No meals selected.</p>`;
   } else {
     Object.entries(byMeal).forEach(([meal, mi]) => {
       const mEmoji = MEALS[meal]?.emoji || '';
-      breaksHtml += `<div class="bd-section"><div class="bd-label">${mEmoji} ${meal}</div>`;
+      mealsHtml += `<div class="bd-section"><div class="bd-label">${mEmoji} ${meal.toUpperCase()}</div>`;
       mi.forEach(item => {
+        const m = getMacros(item);
         const co2Cls = item.co2 <= 0.4 ? 'low' : item.co2 <= 1.5 ? 'med' : 'hi';
-        breaksHtml += `
+        mealsHtml += `
           <div class="bd-row">
             <div class="bd-dot ${item.type}"></div>
-            <span class="bd-name">${item.emoji} ${item.name}</span>
-            <span class="bd-price">$${item.price}</span>
-            <span class="bd-prot">${item.protein}g</span>
-            <span class="bd-co2 ${co2Cls}">${item.co2}kg</span>
+            <span class="bd-name">${item.emoji} ${item.name} <span style="font-size:12px;color:var(--text-3);font-weight:400">· ${item.zh}</span></span>
+            <div class="bd-macros">
+              <span class="bd-macro-pill bmp-cal">~${m.cal} cal</span>
+              <span class="bd-macro-pill bmp-prot">${item.protein}g protein</span>
+              <span class="bd-macro-pill bmp-prot" style="background:rgba(184,144,42,0.10);color:#8A6A10">${m.carbs}g carbs</span>
+              <span class="bd-macro-pill bmp-co2 ${co2Cls}">${item.co2}kg CO₂</span>
+            </div>
           </div>`;
       });
-      breaksHtml += `</div>`;
+      mealsHtml += `</div>`;
     });
   }
-  breaksHtml += `</div>`;
-  document.getElementById('r-meals').innerHTML = breaksHtml;
+  mealsHtml += `</div>`;
+  document.getElementById('r-meals').innerHTML = mealsHtml;
 
-  // Reflection
+  // ── Reflection ──────────────────────────────────────
+  document.getElementById('r-protein').innerHTML = '';  // no longer used separately
+
   let text = '';
   if (!items.length) {
-    text = `You didn't select any meals. Go back and build a plan — pay attention to how the CO₂ footprint and price compare between traditional pork dishes and their plant-based counterparts.`;
+    text = `You didn't select any meals. Go back and build a plan — pay attention to how CO₂ footprint and price compare between traditional dishes and their plant-based counterparts.`;
   } else {
     if (awareness === 'no') {
-      text += `You said you've <strong>never seen</strong> plant-based pork alternatives in stores near you. This experience may be the first time you've encountered options like plant-based lap cheong or Impossible Pork dumplings.<br><br><strong>You cannot choose what you don't know exists.</strong> Awareness is not evenly distributed — availability at local markets, cultural exposure, and price all determine whether an alternative is a real option for you.<br><br>`;
+      text += `You said you've <strong>never seen</strong> plant-based pork alternatives in stores near you. This may be the first time you've encountered options like plant-based lap cheong or Impossible Pork dumplings.<br><br><strong>You cannot choose what you don't know exists.</strong> Awareness is not evenly distributed — availability, cultural exposure, and price all determine whether an alternative is a real option for you.<br><br>`;
     } else if (awareness === 'seen') {
       text += `You've seen plant-based alternatives but haven't tried them. Familiarity creates a barrier as real as price or availability — and habit shapes our sense of what "counts" as food.<br><br>`;
     }
-
     const saved = parseFloat((AVG_DIET_CO2 - co2Total).toFixed(1));
     if (plantCount > meatCount) {
-      text += `Your plan leaned plant-based — producing <strong>${co2Total.toFixed(1)} kg CO₂e</strong>, ${saved > 0 ? saved + ' kg less than' : 'comparable to'} the average American daily diet. Dishes like mapo tofu without pork, or plant-based lap cheong congee, sit inside the same culinary tradition — just with a lighter footprint.`;
+      text += `Your plan leaned plant-based — generating <strong>${co2Total.toFixed(1)} kg CO₂e</strong>, ${saved > 0 ? saved+' kg below' : 'comparable to'} the average American daily diet. Dishes like mapo tofu and plant-based congee sit inside the same culinary tradition — just with a lighter footprint.`;
     } else if (meatCount > plantCount) {
       const pot = parseFloat((co2Total - PLANT_DIET_CO2).toFixed(1));
-      text += `Your plan leaned toward traditional meat dishes, totalling <strong>${co2Total.toFixed(1)} kg CO₂e</strong>. ${pot > 0 ? `Swapping even one dish — say, choosing mapo tofu without pork, or plant-based lap cheong — could cut your daily food emissions by up to <strong>${pot} kg CO₂e</strong>.` : ''}`;
+      text += `Your plan leaned traditional, generating <strong>${co2Total.toFixed(1)} kg CO₂e</strong>. ${pot > 0 ? `Swapping even one dish for its plant-based twin could cut your daily emissions by up to <strong>${pot} kg CO₂e</strong> — roughly not driving ${Math.round(pot * 2.47)} miles.` : ''}`;
     } else {
-      text += `A mixed plan — <strong>${co2Total.toFixed(1)} kg CO₂e</strong>. Every plant-based swap you made reduced your footprint compared to its meat counterpart, often without a meaningful difference in price or protein.`;
+      text += `A balanced plan — <strong>${co2Total.toFixed(1)} kg CO₂e</strong>. Every plant-based swap you made reduced your footprint compared to its meat counterpart, often with no meaningful difference in price or protein.`;
     }
-
-    if (!metProtein) text += `<br><br>You fell ${goal-protein}g short of your protein goal. Plant-based staples like tofu, mushrooms, and Impossible Pork close that gap affordably.`;
-    if (budget < 0)  text += `<br><br>You went over budget by <strong>$${Math.abs(budget).toFixed(2)}</strong>. Traditional pork dishes and plant-based alternatives are often similar in cost — staples like tofu congee and mapo tofu are among the most affordable options.`;
-
-    text += `<br><br><em>Was your choice shaped by preference, or by what was familiar, available, and affordable? That's the question at the heart of every food decision.</em>`;
+    if (!metProtein) text += `<br><br>You fell <strong>${goal-protein}g short</strong> of your protein goal (${goal}g). Plant-based staples like tofu, edamame, and Impossible Pork are affordable ways to close that gap.`;
+    if (budget < 0)  text += `<br><br>You went over budget by <strong>$${Math.abs(budget).toFixed(2)}</strong>. Staples like tofu congee, mapo tofu, and crystal dumplings are among the most affordable options on either menu.`;
+    text += `<br><br><em>Was your choice shaped by preference — or by what was familiar, available, and affordable? That's the question at the heart of every food decision.</em>`;
   }
 
   document.getElementById('r-reflect').innerHTML = `
-    <div class="reflect-card">
-      <h3>Reflection</h3>
-      <p>${text}</p>
+    <div class="r-reflect-panel">
+      <div class="r-reflect-eyebrow">Reflection · 思考</div>
+      <div class="r-reflect-text">${text}</div>
     </div>
   `;
 
   goTo('result');
+  setTimeout(animateResultPage, 150);
 }
 
 // ── Restart ──────────────────────────────────────────
@@ -1094,4 +1409,6 @@ function restart() {
 document.addEventListener('DOMContentLoaded', () => {
   initThreeJS();
   initScrollReveal();
+  initParallax();
+  initScrollProgress();
 });

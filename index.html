@@ -10,6 +10,9 @@
 </head>
 <body>
 
+<!-- ── Scroll progress bar ─────────────────────────── -->
+<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollProgressFill"></div></div>
+
 <!-- ── Persistent Three.js canvas ─────────────────── -->
 <canvas id="bg-canvas"></canvas>
 
@@ -46,9 +49,10 @@
       <div class="intro-body">
         <div class="intro-rule"></div>
         <p class="intro-tagline">
-          Build your daily meal plan. See how budget, awareness,<br>
-          and culture shape every food choice.<br>
-          <span class="intro-tagline-zh">构建你的每日饮食计划，了解预算、认知与文化<br>如何影响每一个饮食选择。</span>
+          Build a full day of Chinese-American meals and discover exactly how budget,
+          cultural awareness, and food access shape every choice on your plate.
+          Compare plant-based alternatives side by side — same beloved flavors, dramatically lower footprint.<br>
+          <span class="intro-tagline-zh">构建完整的中美混合饮食计划，探索预算、文化认知与食物可及性如何影响你盘中的每一个选择。</span>
         </p>
         <button class="intro-cta" onclick="goTo('setup')">
           开始体验 · Start Now
@@ -64,15 +68,15 @@
           <div class="hiw-steps">
             <div class="hiw-step">
               <div class="hiw-num">01</div>
-              <div class="hiw-text">Set your daily budget &amp; protein goal · 设置预算和蛋白质目标</div>
+              <div class="hiw-text"><strong>Set your profile</strong> — choose a daily food budget ($30–$100) and a protein target based on your activity level · 设置预算和蛋白质目标</div>
             </div>
             <div class="hiw-step">
               <div class="hiw-num">02</div>
-              <div class="hiw-text">Click meals across 3 meal times to build your plan · 选择早午晚三餐</div>
+              <div class="hiw-text"><strong>Build your meals</strong> — browse authentic Chinese dishes across breakfast, lunch &amp; dinner, each paired with a plant-based twin · 选择早午晚三餐</div>
             </div>
             <div class="hiw-step">
               <div class="hiw-num">03</div>
-              <div class="hiw-text">Analyze your carbon footprint, spending &amp; nutrients · 分析碳排放、开支和营养</div>
+              <div class="hiw-text"><strong>See your impact</strong> — get a full breakdown of carbon footprint, spending, and protein, and reflect on what shapes your real-world access · 分析碳排放、开支和营养</div>
             </div>
           </div>
         </div>
@@ -83,19 +87,19 @@
     </div>
 
     <footer class="intro-footer">
-      <div class="ifoot-stat">
-        <span class="ifs-num">26%</span>
-        <span class="ifs-label">of global CO₂ from food systems · 全球食物系统碳排放</span>
+      <div class="ifoot-stat stagger-item">
+        <span class="ifs-num count-up" data-target="26" data-suffix="%">26%</span>
+        <span class="ifs-label">of global greenhouse gas emissions come from our food systems · 全球温室气体中来自食物系统的比例</span>
       </div>
       <span class="ifoot-dot"></span>
-      <div class="ifoot-stat">
-        <span class="ifs-num">75%</span>
-        <span class="ifs-label">lower footprint, plant-based diet · 植物饮食碳排放更低</span>
+      <div class="ifoot-stat stagger-item">
+        <span class="ifs-num count-up" data-target="75" data-suffix="%">75%</span>
+        <span class="ifs-label">lower carbon footprint on a fully plant-based diet · 全植物饮食可减少的碳排放比例</span>
       </div>
       <span class="ifoot-dot"></span>
-      <div class="ifoot-stat">
+      <div class="ifoot-stat stagger-item">
         <span class="ifs-num">3–8×</span>
-        <span class="ifs-label">more CO₂: beef vs. legumes · 牛肉vs豆类碳排放差异</span>
+        <span class="ifs-label">more CO₂ per kg of protein: beef vs. legumes · 牛肉vs豆类每公斤蛋白质碳排放差异</span>
       </div>
     </footer>
 
@@ -107,38 +111,38 @@
     <!-- Section 1: Carbon cost -->
     <section class="edu-section" id="edu-carbon">
       <div class="edu-inner">
-        <div class="reveal-on-scroll">
+        <div class="reveal-on-scroll reveal-left">
           <div class="edu-eyebrow">碳排放成本 · CARBON COST OF FOOD</div>
-          <h3 class="edu-h">Every meal has a climate price tag</h3>
-          <p class="edu-p">CO₂e emissions per kilogram of protein produced · 每公斤食品生产产生的温室气体（以CO₂当量计）</p>
+          <h3 class="edu-h">Every meal carries<br>a hidden climate cost</h3>
+          <p class="edu-p">The food system produces 26% of global greenhouse gas emissions — and the gap between protein sources is staggering. Producing 1 kg of beef protein generates <strong>17× more CO₂</strong> than the same amount from tofu. The dishes you choose for breakfast, lunch, and dinner quietly add up to a meaningful climate decision.<br><span style="font-size:13px;color:var(--text-3);letter-spacing:2px">CO₂e emissions per kilogram of protein produced · 每公斤蛋白质生产的温室气体排放</span></p>
           <div class="edu-bar-chart">
-            <div class="ebc-row">
+            <div class="ebc-row stagger-item">
               <div class="ebc-label"><span class="ebc-emoji">🐄</span><span class="ebc-zh">牛肉</span> Beef</div>
-              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#C84B31" data-w="100%"></div></div>
-              <div class="ebc-num">27.0 kg</div>
+              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#B05238" data-w="100%"></div></div>
+              <div class="ebc-num">27.0 kg CO₂</div>
             </div>
-            <div class="ebc-row">
+            <div class="ebc-row stagger-item">
               <div class="ebc-label"><span class="ebc-emoji">🐷</span><span class="ebc-zh">猪肉</span> Pork</div>
-              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#B55221" data-w="28%"></div></div>
-              <div class="ebc-num">7.6 kg</div>
+              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#A85030" data-w="28%"></div></div>
+              <div class="ebc-num">7.6 kg CO₂</div>
             </div>
-            <div class="ebc-row">
+            <div class="ebc-row stagger-item">
               <div class="ebc-label"><span class="ebc-emoji">🐔</span><span class="ebc-zh">鸡肉</span> Chicken</div>
-              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#A0661A" data-w="22%"></div></div>
-              <div class="ebc-num">5.9 kg</div>
+              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#9A6820" data-w="22%"></div></div>
+              <div class="ebc-num">5.9 kg CO₂</div>
             </div>
-            <div class="ebc-row">
+            <div class="ebc-row stagger-item">
               <div class="ebc-label"><span class="ebc-emoji">🫙</span><span class="ebc-zh">豆腐</span> Tofu</div>
-              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#4A9B72" data-w="6%"></div></div>
-              <div class="ebc-num">1.6 kg</div>
+              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#3A6850" data-w="6%"></div></div>
+              <div class="ebc-num">1.6 kg CO₂</div>
             </div>
-            <div class="ebc-row">
+            <div class="ebc-row stagger-item">
               <div class="ebc-label"><span class="ebc-emoji">🌿</span><span class="ebc-zh">菠萝蜜</span> Jackfruit</div>
-              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#2A6049" data-w="3.3%"></div></div>
-              <div class="ebc-num">0.9 kg</div>
+              <div class="ebc-track"><div class="ebc-fill" style="width:0;background:#2A5A40" data-w="3.3%"></div></div>
+              <div class="ebc-num">0.9 kg CO₂</div>
             </div>
           </div>
-          <div class="edu-source">Source: Poore &amp; Nemecek (2018), Science · Our World in Data</div>
+          <div class="edu-source">Source: Poore &amp; Nemecek (2018), Science · Our World in Data · 数据来源：波尔和内梅切克（2018年），《科学》杂志</div>
         </div>
       </div>
     </section>
@@ -146,27 +150,28 @@
     <!-- Section 2: Access & income -->
     <section class="edu-section edu-section-mid" id="edu-access">
       <div class="edu-inner">
-        <div class="reveal-on-scroll">
+        <div class="reveal-on-scroll reveal-right">
           <div class="edu-eyebrow">可及性与收入 · ACCESS &amp; INCOME</div>
           <h3 class="edu-h">The freedom to choose<br>is not equally distributed</h3>
-          <p class="edu-p">Where you live, what you earn, and what you've been exposed to all shape what's actually on your menu · 你的居住地、收入和经历决定了你真正能选择的食物</p>
+          <p class="edu-p">Sustainable eating is often framed as a personal decision — but where you live, what you earn, and what food culture you grew up in all filter your real choices long before you reach a menu. For many households, choosing "better" food isn't a matter of will; it's a matter of access.<br><span style="font-size:13px;color:var(--text-3);letter-spacing:1px">你的居住地、收入和经历决定了你真正能选择的食物</span></p>
           <div class="edu-stat-row">
-            <div class="edu-stat-card">
-              <div class="esc-num" style="color:var(--red)">78%</div>
-              <div class="esc-text">of plant-based alternatives sold only in higher-income zip codes<br><span class="esc-zh">植物肉主要在高收入地区有售</span></div>
+            <div class="edu-stat-card stagger-item">
+              <div class="esc-num count-up" style="color:var(--red)" data-target="78" data-suffix="%">78%</div>
+              <div class="esc-text">of plant-based alternatives sold only in higher-income zip codes (USDA Food Access Research Atlas)<br><span class="esc-zh">植物替代品主要在高收入地区有售</span></div>
             </div>
-            <div class="edu-stat-card">
+            <div class="edu-stat-card stagger-item">
               <div class="esc-num" style="color:var(--amber)">2×</div>
-              <div class="esc-text">average cost premium: Impossible Pork vs. conventional pork<br><span class="esc-zh">Impossible猪肉比传统猪肉贵约两倍</span></div>
+              <div class="esc-text">average price premium: Impossible Pork vs. conventional pork at US grocery stores<br><span class="esc-zh">植物肉vs传统猪肉的价格差距</span></div>
             </div>
-            <div class="edu-stat-card">
-              <div class="esc-num" style="color:#1A4F8C">36%</div>
-              <div class="esc-text">of income spent on food by households earning under $30,000/year<br><span class="esc-zh">低收入家庭将36%的收入用于食物</span></div>
+            <div class="edu-stat-card stagger-item">
+              <div class="esc-num count-up" style="color:var(--blue)" data-target="36" data-suffix="%">36%</div>
+              <div class="esc-text">of income spent on food by US households earning under $30,000 per year<br><span class="esc-zh">低收入家庭将36%的收入用于购买食物</span></div>
             </div>
           </div>
           <div class="edu-callout">
-            "You cannot choose what you don't know exists." — This simulator shows both options, but recognizes the choice is not free for everyone.<br>
-            <span class="esc-zh">「你无法选择你不知道存在的东西。」本模拟器展示两种选项，但承认这种选择并不对所有人都平等开放。</span>
+            "You cannot choose what you don't know exists — and price, location, and cultural familiarity all filter your options long before you reach the menu."<br>
+            <span class="esc-zh">「你无法选择你不知道存在的东西——价格、地点和文化熟悉度早在你看到菜单之前，就已经筛选了你的选项。」</span>
+            <span class="edu-callout-note">This simulator presents both plant-based and traditional options equally — but it recognizes that in the real world, sustainable choices are not equally available to everyone.</span>
           </div>
         </div>
       </div>
@@ -175,25 +180,25 @@
     <!-- Section 3: Chinese food culture -->
     <section class="edu-section edu-section-dark" id="edu-culture">
       <div class="edu-inner">
-        <div class="reveal-on-scroll">
+        <div class="reveal-on-scroll reveal-scale">
           <div class="edu-eyebrow" style="color:var(--gold)">饮食文化 · DEEP ROOTS</div>
-          <h3 class="edu-h" style="color:#FDFAF5">Plant-based eating has deep Chinese roots<br><span style="font-size:0.65em;color:rgba(253,250,245,0.6);letter-spacing:3px;font-weight:400">植物饮食在中国有着深厚的文化根基</span></h3>
-          <p class="edu-p" style="color:rgba(253,250,245,0.6)">Buddhist vegetarian cuisine (斋菜) shaped Chinese cooking for over 1,500 years — long before "plant-based" became a global trend.</p>
+          <h3 class="edu-h" style="color:#FDFAF5">Plant-based eating has<br>deep Chinese roots<br><span style="font-size:0.62em;color:rgba(253,250,245,0.5);letter-spacing:3px;font-weight:400">植物饮食在中国有着深厚的文化根基</span></h3>
+          <p class="edu-p" style="color:rgba(253,250,245,0.68)">Long before "plant-based" became a global food trend, Chinese cuisine had already mastered the art of making plants extraordinary. Buddhist vegetarian cooking (斋菜) shaped Chinese culinary philosophy for over 1,500 years — developing techniques that transformed humble tofu, wheat gluten, and vegetables into dishes of remarkable depth. Choosing plants isn't new or foreign to Chinese food culture. It's where it began.</p>
           <div class="edu-culture-grid">
-            <div class="ecu-card">
+            <div class="ecu-card stagger-item">
               <div class="ecu-zh">豆腐</div>
               <div class="ecu-en">Tofu · 2,000+ years old</div>
-              <div class="ecu-desc">Central to Chinese cuisine centuries before "plant-based" was a trend · 早在两千多年前就是中国饮食的核心</div>
+              <div class="ecu-desc">Invented during the Han Dynasty (206 BCE), tofu was once considered sacred temple food. Today it appears in over 200 distinct Chinese preparations — silken, firm, fermented, fried, or braised · 豆腐起源于汉代，曾被视为神圣的寺庙食物，如今在中国饮食中有逾200种做法</div>
             </div>
-            <div class="ecu-card">
+            <div class="ecu-card stagger-item">
               <div class="ecu-zh">罗汉斋</div>
               <div class="ecu-en">Buddha's Delight · Tang Dynasty</div>
-              <div class="ecu-desc">18-ingredient Buddhist stew — zero meat, full depth of flavor · 18种食材，无肉，风味深厚</div>
+              <div class="ecu-desc">A Zen Buddhist tradition requiring 18 ingredients — bamboo shoots, mushrooms, glass noodles, ginkgo, lotus root, wood-ear fungus. Each ingredient represents one of the 18 Arhats. Zero meat, infinite complexity · 18种食材，象征十八罗汉，无肉，风味层次深厚</div>
             </div>
-            <div class="ecu-card">
+            <div class="ecu-card stagger-item">
               <div class="ecu-zh">素食</div>
               <div class="ecu-en">Temple Cuisine · 斋菜</div>
-              <div class="ecu-desc">Centuries of temple cooking developed techniques to replicate meat flavors with plants · 几百年的寺庙烹饪用植物还原肉类风味</div>
+              <div class="ecu-desc">Song Dynasty temples developed "mock meat" dishes using wheat gluten (seitan) and pressed tofu skin — centuries before the modern meat-substitute industry existed. The techniques survive today in Chinese monasteries · 宋代寺庙以面筋和腐皮仿制肉食，比现代植物肉工业早了数百年</div>
             </div>
           </div>
           <div class="edu-dark-cta">
